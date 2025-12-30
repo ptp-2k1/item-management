@@ -1,0 +1,53 @@
+import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.ButtonGroup;
+import javax.swing.JFrame;
+import javax.swing.JRadioButton;
+
+public class MyFrame extends JFrame implements ActionListener
+{
+	private ButtonGroup myButtonGroup = new ButtonGroup();
+	private JRadioButton red = new JRadioButton();
+	private JRadioButton blue = new JRadioButton();
+	private JRadioButton green = new JRadioButton();
+	private JRadioButton black = new JRadioButton();
+	
+	public MyFrame()
+	{
+		this.setSize(500, 500);
+		this.setLocationRelativeTo(null);
+		this.setLayout(null);
+		this.red.setText("red");
+		this.red.setFont(new Font("Times New Roman", Font.PLAIN, 15));
+		this.red.addActionListener(this);
+		this.red.setBounds(200, 100, 50, 30);
+		this.blue.setText("blue");
+		this.blue.setFont(new Font("Times New Roman", Font.PLAIN, 15));
+		this.blue.addActionListener(this);
+		this.blue.setBounds(200, 150, 50, 30);
+		this.green.setText("green");
+		this.green.setFont(new Font("Times New Roman", Font.PLAIN, 15));
+		this.green.addActionListener(this);
+		this.green.setBounds(200, 200, 50, 30);
+		this.black.setText("black");
+		this.black.setFont(new Font("Times New Roman", Font.PLAIN, 15));
+		this.black.addActionListener(this);
+		this.black.setBounds(200, 250, 50, 30);
+		this.myButtonGroup.add(this.red);
+		this.myButtonGroup.add(this.blue);
+		this.myButtonGroup.add(this.green);
+		this.myButtonGroup.add(this.black);
+		this.add(this.red);
+		this.add(this.blue);
+		this.add(this.green);
+		this.add(this.black);
+		this.setVisible(true);
+	}
+	@Override
+	public void actionPerformed(ActionEvent e) 
+	{
+
+	}
+}

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog">
+		<item key="selection" value="JOptionPane"/>
+		<item key="wrap" value="true"/>
+		<item key="casesensitive" value="false"/>
+		<item key="wholeword" value="false"/>
+		<item key="incremental" value="false"/>
+		<item key="isRegEx" value="false"/>
+		<list key="findhistory">
+			<item value="JOptionPane"/>
+			<item value="sendEmailForm"/>
+			<item value="sênEmailForm"/>
+			<item value="fromEmail"/>
+			<item value="props"/>
+			<item value="sendEmail"/>
+			<item value="clearEmail"/>
+			<item value="create"/>
+			<item value="toEmail"/>
+			<item value="this.showInfoLabel1"/>
+			<item value="this"/>
+			<item value="movePage"/>
+			<item value="this."/>
+			<item value="GUI"/>
+			<item value="update"/>
+		</list>
+		<list key="replacehistory">
+			<item value="exportExcelForm"/>
+			<item value="fromEmailPassword"/>
+			<item value="properties"/>
+			<item value="sendEmailForm"/>
+			<item value="closeEmail"/>
+			<item value="clearEmail"/>
+			<item value="sendEmail"/>
+			<item value="send"/>
+			<item value="title"/>
+			<item value="subject"/>
+			<item value="fromEmail"/>
+			<item value="toEmail"/>
+			<item value=""/>
+			<item value="this"/>
+			<item value="GUI"/>
+		</list>
+	</section>
+	<section name="org.eclipse.ui.texteditor.FindReplaceDialog_dialogBounds">
+		<item key="DIALOG_X_ORIGIN" value="1406"/>
+		<item key="DIALOG_Y_ORIGIN" value="547"/>
+		<item key="DIALOG_WIDTH" value="511"/>
+		<item key="DIALOG_HEIGHT" value="522"/>
+		<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-18|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+	</section>
+</section>

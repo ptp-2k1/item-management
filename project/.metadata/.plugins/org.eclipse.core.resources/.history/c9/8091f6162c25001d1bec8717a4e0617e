@@ -1,0 +1,469 @@
+package Graphics;
+
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.BorderFactory;
+import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+import javax.swing.border.EtchedBorder;
+
+public class GUI extends JFrame implements ActionListener
+{
+	private static final long serialVersionUID = 2528868813969089755L;
+	private int selectedMenu = 0;
+	private SubjectIntro subjectIntro = new SubjectIntro(720, 70, 470, 120, 18, 760, 120, 40, "Đồ án môn học: LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG", "Giảng viên hướng dẫn: Nguyễn Trung Hiếu", new Color(0x178ee8), Color.orange, new ImageIcon("background.png").getImage());
+	private SubjectIntro studentIntro = new SubjectIntro(0, 0, 0, 0, 15, 20, 25, 20, "Họ và tên:  Phùng Tín Phong                    -                     Nguyễn Thị Hiền", "MSSV:       N19DCCN139                         -                     N20DCCN099", null, new Color(0xedd29d), new ImageIcon("background.png").getImage());
+	private JPanel login = new JPanel();
+	private JPanel sectionHeader = new JPanel();
+	private JPanel sectionFunction = new JPanel();
+	private JPanel sectionShowInfo = new JPanel();
+	private JLabel studentInfo = new JLabel();
+	private JLabel lineOne = new JLabel();
+	private JLabel lineTwo = new JLabel();
+	private JLabel lineThree = new JLabel();
+	private JLabel lineFour = new JLabel();
+	private JLabel showInfo = new JLabel();
+	private JTextField username = new JTextField();
+	private JPasswordField password = new JPasswordField();
+	private JTextField searchInfo = new JTextField();
+	private JButton loginButton = new JButton();
+	private JButton submit = new JButton();
+	private JButton add = new JButton();
+	private JButton edit = new JButton();
+	private JButton delete = new JButton();
+	private JButton clear = new JButton();
+	private JButton pageLeft = new JButton();
+	private JButton pageRight = new JButton();
+	private JButton search = new JButton();
+	private JRadioButton asc = new JRadioButton(); 
+	private JRadioButton desc = new JRadioButton();
+	private JMenuItem logout = new JMenuItem();
+	private JMenuItem personalInfo = new JMenuItem();
+	public class SubjectIntro extends JPanel
+	{
+		private static final long serialVersionUID = 1275684384854353519L;
+		private int shapeX;
+		private int shapeY;
+		private int shapeWidth;
+		private int shapeHeight;
+		private int fontSize;
+		private int stringX;
+		private int stringY;
+		private int stringSpace;
+		private String firstString;
+		private String secondString;
+		private Color shapeColor;
+		private Color stringColor;
+		private Image backgroundImage;
+		public SubjectIntro(int shapeX, int shapeY, int shapeWidth, int shapeHeight, int fontSize, int stringX, int stringY, int stringSpace, String firstString, String secondString, Color shapeColor, Color stringColor, Image backgroundImage)
+		{
+			this.shapeX = shapeX;
+			this.shapeY = shapeY;
+			this.shapeWidth = shapeWidth;
+			this.shapeHeight = shapeHeight;
+			this.fontSize = fontSize;
+			this.stringX = stringX;
+			this.stringY = stringY;
+			this.stringSpace = stringSpace;
+			this.firstString = firstString;
+			this.secondString = secondString;
+			this.stringColor = stringColor;
+			this.backgroundImage = backgroundImage;
+			this.shapeColor = shapeColor;
+		}
+		public void paint(Graphics g)
+		{
+			Graphics2D g2d = (Graphics2D) g;
+			super.paint(g);
+			g2d.drawImage(this.backgroundImage, 0, 0, null);
+			g2d.setPaint(this.shapeColor);
+			g2d.fillOval(this.shapeX, this.shapeY, this.shapeWidth, this.shapeHeight);
+			g2d.drawOval(this.shapeX, this.shapeY, this.shapeWidth, this.shapeHeight);
+			g2d.setPaint(this.stringColor);
+			g2d.setFont(new Font("Consolas", Font.BOLD, this.fontSize));
+			g2d.drawString(this.firstString, this.stringX, this.stringY);
+			g2d.setPaint(this.stringColor);
+			g2d.setFont(new Font("Consolas", Font.BOLD, this.fontSize));
+			g2d.drawString(this.secondString, this.stringX, this.stringY+this.stringSpace);
+		}
+	}
+	public GUI()
+	{
+		this.setTitle("");
+		this.setSize(1285, 690);
+		this.setResizable(false);
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setLocationRelativeTo(null);
+		this.setLayout(null);
+		this.getContentPane().setBackground(new Color(0x380580));
+		this.setVisible(true);
+		this.showIntro();
+		this.showLogin();
+		this.showMainScreen();
+		this.login.setVisible(false);
+		this.sectionHeader.setVisible(false);
+		this.sectionFunction.setVisible(false);
+		this.sectionShowInfo.setVisible(false);
+	}
+	public void showIntro()
+	{
+		this.loginButton.setText("Đăng nhập");
+		this.loginButton.setFont(new Font("Consolas", Font.PLAIN, 15));
+		this.loginButton.setForeground(Color.white);
+		this.loginButton.setBackground(new Color(0x380580));
+		this.loginButton.setBorder(BorderFactory.createLineBorder(new Color(0x380580)));
+		this.loginButton.setFocusable(false);
+		this.loginButton.addActionListener(this);
+		this.loginButton.setBounds(55, 285, 100, 35);
+		this.lineOne.setBorder(BorderFactory.createLineBorder(Color.white, 1));
+		this.lineOne.setBounds(55, 320, 250, 1);
+		this.lineTwo.setBorder(BorderFactory.createLineBorder(Color.white, 1));
+		this.lineTwo.setBounds(55, 392, 250, 1);
+		this.lineThree.setBorder(BorderFactory.createLineBorder(Color.white, 1));
+		this.lineThree.setBounds(55, 464, 250, 1);
+		this.lineFour.setBorder(BorderFactory.createLineBorder(new Color(0xc1f296), 1));
+		this.lineFour.setBounds(12, 570, 1255, 2);
+		this.studentInfo.setText("Thông tin sinh viên");
+		this.studentInfo.setIcon(new ImageIcon("student.png"));
+		this.studentInfo.setIconTextGap(10);
+		this.studentInfo.setFont(new Font("Consolas", Font.BOLD, 15));
+		this.studentInfo.setVerticalAlignment(JLabel.CENTER);
+		this.studentInfo.setVerticalTextPosition(JLabel.BOTTOM);
+		this.studentInfo.setForeground(new Color(0xc1f296));
+		this.studentInfo.setBounds(10, 535, 250, 35);
+		this.subjectIntro.setLayout(null);
+		this.subjectIntro.setBounds(0, 0, 1285, 200);
+		this.studentIntro.setLayout(null);
+		this.studentIntro.setBounds(0, 590, 1285, 100);
+		this.add(this.lineOne);
+		this.add(this.loginButton);
+		this.add(this.lineTwo);
+		this.add(this.lineThree);
+		this.add(this.lineFour);
+		this.add(this.studentInfo);
+		this.add(this.subjectIntro);
+		this.add(this.studentIntro);
+	}
+	public void showLogin()
+	{
+		JLabel title = new JLabel();
+		JLabel username = new JLabel();
+		JLabel passwword = new JLabel();
+		this.login.setLayout(null);
+		this.login.setBackground(new Color(0xa405ed));
+		this.login.setBorder(BorderFactory.createDashedBorder(Color.white));
+		this.login.setBounds(700, 285, 500, 220);
+		title.setText("ĐĂNG NHẬP");
+		title.setIcon(new ImageIcon("login.png"));
+		title.setIconTextGap(10);
+		title.setFont(new Font("Consolas", Font.BOLD, 27));
+		title.setHorizontalAlignment(JLabel.CENTER);
+		title.setVerticalAlignment(JLabel.CENTER);
+		title.setForeground(Color.black);
+		title.setBorder(BorderFactory.createEtchedBorder(EtchedBorder.RAISED, Color.orange, Color.white));
+		title.setBounds(140, 10, 220, 60);
+		username.setText("Tên tài khoản:");
+		username.setFont(new Font("Consolas", Font.BOLD, 15));
+		username.setHorizontalAlignment(JLabel.LEFT);
+		username.setVerticalAlignment(JLabel.CENTER);
+		username.setForeground(Color.black);
+		username.setBackground(Color.orange);
+		username.setOpaque(true);
+		username.setBounds(10, 80, 130, 30);
+		passwword.setText("Mật khẩu:");
+		passwword.setFont(new Font("Consolas", Font.BOLD, 15));
+		passwword.setHorizontalAlignment(JLabel.LEFT);
+		passwword.setVerticalAlignment(JLabel.CENTER);
+		passwword.setForeground(Color.black);
+		passwword.setBackground(Color.orange);
+		passwword.setOpaque(true);
+		passwword.setBounds(10, 130, 130, 30);
+		this.username.setFont(new Font("Times New Roman", Font.PLAIN, 15));
+		this.username.setBounds(140, 80, 350, 30);
+		this.password.setFont(new Font("Times New Roman", Font.PLAIN, 15));
+		this.password.setBounds(140, 130, 350, 30);
+		this.submit.setText("XÁC NHẬN");
+		this.submit.setFont(new Font("Consolas", Font.BOLD, 15));
+		this.submit.setForeground(Color.black);
+		this.submit.setBackground(new Color(0x79ed79));
+		this.submit.setBorder(BorderFactory.createLineBorder(Color.black, 2));
+		this.submit.setFocusable(false);
+		this.submit.addActionListener(this);
+		this.submit.setBounds(200, 170, 100, 40);
+		this.login.add(title);
+		this.login.add(username);
+		this.login.add(passwword);
+		this.login.add(this.username);
+		this.login.add(this.password);
+		this.login.add(this.submit);
+		this.add(login);
+	}
+	public void showMainScreen()
+	{
+		JLabel personalInfo = new JLabel();
+		JLabel searchIcon = new JLabel();
+		JLabel searchInfo = new JLabel();
+		JLabel function = new JLabel();
+		JLabel print = new JLabel();
+		JMenuBar menu = new JMenuBar();
+		JMenu account = new JMenu();
+		ButtonGroup choices = new ButtonGroup();
+		this.sectionHeader.setLayout(null);
+		this.sectionHeader.setBackground(Color.cyan);
+		this.sectionHeader.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		this.sectionHeader.setBounds(1, 1, 1269, 150);
+		this.sectionFunction.setLayout(null);
+		this.sectionFunction.setBackground(new Color(0x211b7a));
+		this.sectionFunction.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		this.sectionFunction.setBounds(1, 151, 210, 540);
+		this.sectionShowInfo.setLayout(null);
+		this.sectionShowInfo.setBackground(new Color(0x5f85e3));
+		this.sectionShowInfo.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		this.sectionShowInfo.setBounds(201, 151, 1068, 540);
+		menu.setBounds(1, 1, 1267, 30);
+		account.setText("Tài khoản");
+		this.personalInfo.setText("Thông tin cá nhân");
+		this.personalInfo.addActionListener(this);
+		this.logout.setText("Đăng xuất");
+		this.logout.addActionListener(this);
+		personalInfo.setText("Thông tin cá nhân:");
+		personalInfo.setFont(new Font("Consolas", Font.BOLD, 15));
+		personalInfo.setHorizontalAlignment(JLabel.CENTER);
+		personalInfo.setVerticalAlignment(JLabel.CENTER);
+		personalInfo.setForeground(new Color(0xc7066d));
+		personalInfo.setBounds(1, 40, 200, 30);
+		searchInfo.setText("Tìm kiếm thông tin:");
+		searchInfo.setFont(new Font("Consolas", Font.BOLD, 15));
+		searchInfo.setHorizontalAlignment(JLabel.CENTER);
+		searchInfo.setVerticalAlignment(JLabel.CENTER);
+		searchInfo.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		searchInfo.setForeground(new Color(0xb4d4fa));
+		searchInfo.setBackground(new Color(0x211b7a));
+		searchInfo.setOpaque(true);
+		searchInfo.setBounds(1, 110, 209, 39);
+		searchIcon.setIcon(new ImageIcon("search.png"));
+		searchIcon.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		searchIcon.setHorizontalAlignment(JLabel.CENTER);
+		searchIcon.setVerticalAlignment(JLabel.CENTER);
+		searchIcon.setBackground(new Color(0xa5f0e3));
+		searchIcon.setOpaque(true);
+		searchIcon.setBounds(209, 110, 80, 39);
+		this.searchInfo.setFont(new Font("Times New Roman", Font.PLAIN, 15));
+		this.searchInfo.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		this.searchInfo.setBounds(289, 110, 900, 39);
+		this.search.setIcon(new ImageIcon("go.png"));
+		this.search.setFont(new Font("Consolas", Font.BOLD, 14));
+		this.search.setBackground(new Color(0x211b7a));
+		this.search.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		this.search.setFocusable(false);
+		this.search.addActionListener(this);
+		this.search.setBounds(1189, 110,79, 39);
+		function.setText("CHỨC NĂNG");
+		function.setIcon(new ImageIcon("function.png"));
+		function.setFont(new Font("Consolas", Font.BOLD, 20));
+		function.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		function.setHorizontalAlignment(JLabel.CENTER);
+		function.setVerticalAlignment(JLabel.CENTER);
+		function.setForeground(Color.black);
+		function.setBackground(new Color(0xb4d4fa));
+		function.setOpaque(true);
+		function.setBounds(0, 0, 210, 80);
+		this.add.setText("THÊM");
+		this.add.setIcon(new ImageIcon("add.png"));
+		this.add.setFont(new Font("Consolas", Font.BOLD, 14));
+		this.add.setForeground(Color.black);
+		this.add.setBackground(Color.green);
+		this.add.setBorder(BorderFactory.createLineBorder(Color.black, 2));
+		this.add.setFocusable(false);
+		this.add.addActionListener(this);
+		this.add.setBounds(45, 120, 120, 40);
+		this.edit.setText("SỬA");
+		this.edit.setIcon(new ImageIcon("edit.png"));
+		this.edit.setFont(new Font("Consolas", Font.BOLD, 14));
+		this.edit.setForeground(Color.black);
+		this.edit.setBackground(Color.yellow);
+		this.edit.setBorder(BorderFactory.createLineBorder(Color.black, 2));
+		this.edit.setFocusable(false);
+		this.edit.addActionListener(this);
+		this.edit.setBounds(45, 180, 120, 40);
+		this.delete.setText("XOÁ");
+		this.delete.setIcon(new ImageIcon("delete.png"));
+		this.delete.setFont(new Font("Consolas", Font.BOLD, 14));
+		this.delete.setForeground(Color.black);
+		this.delete.setBackground(Color.red);
+		this.delete.setBorder(BorderFactory.createLineBorder(Color.black, 2));
+		this.delete.setFocusable(false);
+		this.delete.addActionListener(this);
+		this.delete.setBounds(45, 240, 120, 40);
+		this.clear.setText("LÀM MỚI");
+		this.clear.setIcon(new ImageIcon("clear.png"));
+		this.clear.setFont(new Font("Consolas", Font.BOLD, 14));
+		this.clear.setForeground(Color.black);
+		this.clear.setBackground(Color.magenta);
+		this.clear.setBorder(BorderFactory.createLineBorder(Color.black, 2));
+		this.clear.setFocusable(false);
+		this.clear.addActionListener(this);
+		this.clear.setBounds(45, 300, 120, 40);
+		print.setText("In theo:");
+		print.setFont(new Font("Consolas", Font.BOLD, 15));
+		print.setHorizontalAlignment(JLabel.LEFT);
+		print.setVerticalAlignment(JLabel.CENTER);
+		print.setForeground(new Color(0xb4d4fa));
+		print.setBounds(10, 360, 100, 30);
+		this.asc.setText("Tăng dần");
+		this.asc.setFont(new Font("Consolas", Font.BOLD, 15));
+		this.asc.setVerticalAlignment(JRadioButton.TOP);
+		this.asc.setForeground(Color.white);
+		this.asc.setBackground(new Color(0x211b7a));
+		this.asc.setFocusable(false);
+		this.asc.addActionListener(this);
+		this.asc.setBounds(10, 395, 100, 50);
+		this.desc.setText("Giảm dần");
+		this.desc.setFont(new Font("Consolas", Font.BOLD, 15));
+		this.desc.setVerticalAlignment(JRadioButton.TOP);
+		this.desc.setForeground(Color.white);
+		this.desc.setBackground(new Color(0x211b7a));
+		this.desc.setFocusable(false);
+		this.desc.addActionListener(this);
+		this.desc.setBounds(110, 395, 95, 50);
+		this.pageLeft.setIcon(new ImageIcon("left.png"));
+		this.pageLeft.setBorder(BorderFactory.createLineBorder(Color.black, 2));
+		this.pageLeft.setFocusable(false);
+		this.pageLeft.addActionListener(this);
+		this.pageLeft.setBounds(15, 450, 80, 40);
+		this.pageRight.setIcon(new ImageIcon("right.png"));
+		this.pageRight.setBorder(BorderFactory.createLineBorder(Color.black, 2));
+		this.pageRight.setFocusable(false);
+		this.pageRight.addActionListener(this);
+		this.pageRight.setBounds(115, 450, 80, 40);
+		this.showInfo.setIcon(new ImageIcon("showinfo.png"));
+		this.showInfo.setIconTextGap(10);
+		this.showInfo.setFont(new Font("Consolas", Font.BOLD, 15));
+		this.showInfo.setBorder(BorderFactory.createLineBorder(Color.black, 1));
+		this.showInfo.setHorizontalAlignment(JLabel.CENTER);
+		this.showInfo.setVerticalAlignment(JLabel.CENTER);
+		this.showInfo.setForeground(Color.black);
+		this.showInfo.setBackground(new Color(0x279fba));
+		this.showInfo.setOpaque(true);
+		this.showInfo.setVisible(false);
+		this.showInfo.setBounds(10, 0, 1057, 80);
+		account.add(this.personalInfo);
+		account.add(this.logout);
+		menu.add(account);
+		choices.add(this.asc);
+		choices.add(this.desc);
+		this.sectionHeader.add(menu);
+		this.sectionHeader.add(personalInfo);
+		this.sectionHeader.add(searchInfo);
+		this.sectionHeader.add(searchIcon);
+		this.sectionHeader.add(this.searchInfo);
+		this.sectionHeader.add(this.search);
+		this.sectionFunction.add(function);
+		this.sectionFunction.add(this.add);
+		this.sectionFunction.add(this.edit);
+		this.sectionFunction.add(this.delete);
+		this.sectionFunction.add(print);
+		this.sectionFunction.add(this.asc);
+		this.sectionFunction.add(this.desc);
+		this.sectionFunction.add(this.pageLeft);
+		this.sectionFunction.add(this.pageRight);
+		this.sectionFunction.add(this.clear);
+		this.sectionShowInfo.add(this.showInfo);
+		this.add(this.sectionHeader);
+		this.add(this.sectionFunction);
+		this.add(this.sectionShowInfo);
+	}
+	@Override
+	public void actionPerformed(ActionEvent e) 
+	{
+		if(e.getSource()== this.submit)
+		{
+			if(this.username.getText().isBlank() || this.username.getText().isEmpty())
+			{
+				JOptionPane.showMessageDialog(null, "Tên tài khoản không được để trống !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION);
+				return;
+			}
+			if(this.password.getText().isBlank() || this.password.getText().isEmpty())
+			{
+				JOptionPane.showMessageDialog(null, "Mật khẩu không được để trống !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION);
+				return;
+			}
+			this.subjectIntro.setVisible(false);
+			this.studentIntro.setVisible(false);
+			this.loginButton.setVisible(false);
+			this.studentInfo.setVisible(false);
+			this.lineOne.setVisible(false);
+			this.lineTwo.setVisible(false);
+			this.lineThree.setVisible(false);
+			this.lineFour.setVisible(false);
+			this.login.setVisible(false);
+			this.sectionHeader.setVisible(true);
+			this.sectionFunction.setVisible(true);
+			this.sectionShowInfo.setVisible(true);
+			this.update(getGraphics());
+		}
+		if(e.getSource() == this.loginButton)
+		{
+			if(this.selectedMenu != 1)
+			{
+				this.login.setVisible(true);
+				this.selectedMenu = 1;
+			}
+			else
+			{
+				this.login.setVisible(false);
+				this.selectedMenu = 0;
+			}
+		}
+		if(e.getSource() == this.logout)
+		{
+			this.getContentPane().setBackground(new Color(0x380580));
+			this.username.setText("");
+			this.password.setText("");
+			this.selectedMenu = 0;
+			this.subjectIntro.setVisible(true);
+			this.studentIntro.setVisible(true);
+			this.loginButton.setVisible(true);
+			this.studentInfo.setVisible(true);
+			this.lineOne.setVisible(true);
+			this.lineTwo.setVisible(true);
+			this.lineThree.setVisible(true);
+			this.lineFour.setVisible(true);
+			this.sectionHeader.setVisible(false);
+			this.sectionFunction.setVisible(false);
+			this.sectionShowInfo.setVisible(false);
+			this.showInfo.setVisible(false);
+			this.update(getGraphics());
+		}
+		if(e.getSource() == this.add)
+		{
+			this.showInfo.setText("Điền đầy đủ và kiểm tra các thông tin bắt buộc trước khi thêm");
+			this.showInfo.setVisible(true);
+		}
+		if(e.getSource() == this.edit)
+		{
+			this.showInfo.setText("Điền đầy đủ và kiểm tra các thông tin bắt buộc trước khi sửa");
+			this.showInfo.setVisible(true);
+		}
+		if(e.getSource() == this.delete)
+		{
+			JOptionPane.showOptionDialog(null, "Có chắc chắn muốn xóa ?", "XÁC NHẬN XÓA DỮ LIỆU", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, new String[]{"Có", "Không"}, 1);
+		}
+	}
+}

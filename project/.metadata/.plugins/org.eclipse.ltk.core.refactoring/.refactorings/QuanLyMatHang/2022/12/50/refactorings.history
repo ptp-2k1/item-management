@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename compilation unit &apos;entity.ReceiptDetail.java&apos; to &apos;Receipt_detail.java&apos;&#x0D;&#x0A;- Original project: &apos;QuanLyMatHang&apos;&#x0D;&#x0A;- Original element: &apos;entity.ReceiptDetail.java&apos;&#x0D;&#x0A;- Renamed element: &apos;entity.Receipt_detail.java&apos;" description="Rename compilation unit &apos;ReceiptDetail.java&apos;" flags="2" id="org.eclipse.jdt.ui.rename.compilationunit" input="/src&lt;entity{ReceiptDetail.java" name="Receipt_detail.java" references="false" stamp="1670499677014" version="1.0"/>
+</session>

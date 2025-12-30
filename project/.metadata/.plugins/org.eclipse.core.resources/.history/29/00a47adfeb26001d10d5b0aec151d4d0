@@ -1,0 +1,15 @@
+package Entity;
+
+public class Account 
+{
+	private String account;
+	private String password;
+	
+	Account(String account, String pasword)
+	{
+		this.account = account;
+		this.password = pasword;
+	}
+	
+	public setAccount()
+}

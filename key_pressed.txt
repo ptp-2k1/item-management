@@ -1,0 +1,358 @@
+if(e.getKeyCode() == 10)
+		{	
+			if(e.getSource() == this.searchInfo)
+			{
+				if(this.searchInfo.getText().isBlank() || this.searchInfo.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Vui lòng nhập thông tin cần tìm kiếm !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				this.sort = 0;
+				this.page = 1;
+				this.items.clear();
+				if(ItemsDao.findByItemsName(this.searchInfo.getText().trim(), this.items))
+				{
+					this.resetData();
+					this.displayData(new String[] {"STT", "Mã mặt hàng", "Tên mặt hàng", "Đơn vị tính", "Giá tiền", "Số lượng tồn"}, this.getListByType(1, this.sort));
+				}
+				return;
+			}
+			if(e.getSource() == this.username || e.getSource() == this.password)
+			{
+				if(this.selectedMenu == 1)
+				{
+					if(AccountDao.checkAccount(this.username.getText().trim(), this.password.getText().trim()) == 1)
+					{
+						PersonalInfo pi = new PersonalInfo();
+						if(PersonalInfoDao.checkPersonalInfo(this.username.getText().trim(), pi))
+						{
+							this.showSurname.setText("Họ: " + pi.getSurname());
+							this.showName.setText("Tên: " + pi.getName());
+							this.showSex.setText("Giới tính: " + pi.getSex());
+							this.personalInfo.setEnabled(true);
+						}
+						else
+						{
+							this.showSurname.setText("Họ: CHƯA CÓ HỒ SƠ");
+							this.showName.setText("Tên: CHƯA CÓ HỒ SƠ");
+							this.showSex.setText("Giới tính: CHƯA CÓ HỒ SƠ");
+							this.personalInfo.setEnabled(false);
+						}
+						this.showWorkSpace();
+						this.resetWorkSpace();
+						return;
+					}
+					else if(AccountDao.checkAccount(this.username.getText().trim(), this.password.getText().trim()) == 2)
+					{
+						JOptionPane.showOptionDialog(null, "Tài khoản hoặc mật khẩu không đúng !", "LỖI ĐĂNG NHẬP", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+						return;
+					}
+				}
+				if(this.selectedMenu == 2)
+				{
+					if(AccountDao.checkAccount(this.username.getText().trim(), this.password.getText().trim()) == 1)
+					{
+						if(!this.username.getText().trim().equalsIgnoreCase("sa"))
+						{
+							JOptionPane.showOptionDialog(null, "Tài khoản này không được quyền tạo tài khoản khác!", "LỖI ĐĂNG NHẬP", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+							return;
+						}
+						else
+						{
+							this.login.setVisible(false);
+							this.createAccount.setVisible(true);
+							this.selectedMenu = 4;
+						}
+					}
+					else if(AccountDao.checkAccount(this.username.getText().trim(), this.password.getText().trim()) == 2)
+					{
+						JOptionPane.showOptionDialog(null, "Tài khoản hoặc mật khẩu không đúng !", "LỖI ĐĂNG NHẬP", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+						return;
+					}
+				}
+				if(this.selectedMenu == 3)
+				{
+					if(AccountDao.checkAccount(this.username.getText().trim(), this.password.getText().trim()) == 1)
+					{
+						PersonalInfo pi = new PersonalInfo();
+						if(PersonalInfoDao.checkPersonalInfo(this.username.getText().trim(), pi))
+						{
+							JOptionPane.showOptionDialog(null, "Tài khoản này đã tạo hồ sơ cá nhân !", "HỆ THÔNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+							return;
+						}
+						this.createSurname.setText("");
+						this.createName.setText("");
+						this.createAddress.setText("");
+						this.createPhoneNumber.setText("");
+						this.createSex.setSelectedIndex(-1);
+						this.createBirthYear.setSelectedIndex(-1);
+						this.login.setVisible(false);
+						this.fillAccount.setVisible(true);
+						this.selectedMenu = 4;
+					}
+					else
+					{
+						JOptionPane.showOptionDialog(null, "Tài khoản hoặc mật khẩu không đúng !", "LỖI ĐĂNG NHẬP", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+						return;
+					}
+				}
+			}
+			if(e.getSource() == this.createUsername || e.getSource() == this.createPassword)
+			{
+				if(this.createUsername.getText().isBlank() || this.createUsername.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Tên tài khoản không được để trống !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.createPassword.getText().isBlank() || this.createPassword.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Mật khẩu không được để trống !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(AccountDao.createAccount(this.createUsername.getText().toLowerCase().trim(), this.createPassword.getText().trim()) == 1)
+				{
+					JOptionPane.showOptionDialog(null, "Tạo tài khoản thành công !", "HỆ THỐNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					this.createUsername.setText("");
+					this.createPassword.setText("");
+				}
+				else if(AccountDao.createAccount(this.createUsername.getText().toLowerCase().trim(), this.createPassword.getText().trim()) == 2)
+				{
+					JOptionPane.showOptionDialog(null, "Tên tài khoản bị trùng !", "HỆ THỐNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+				}
+			}
+			if(e.getSource() == this.createSurname || e.getSource() == this.createName || e.getSource() == this.createSex || e.getSource() == this.createBirthYear || e.getSource() == this.createAddress || e.getSource() == this.createPhoneNumber)
+			{
+				if(this.createSurname.getText().isBlank() || this.createSurname.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Vui lòng nhập đầy đủ ít nhất các thông tin họ, tên và giới tính !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.createName.getText().isBlank() || this.createName.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Vui lòng nhập đầy đủ ít nhất các thông tin họ, tên và giới tính !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.createSex.getSelectedIndex() == -1)
+				{
+					JOptionPane.showOptionDialog(null, "Vui lòng nhập đầy đủ ít nhất các thông tin họ, tên và giới tính !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.createPhoneNumber.getText().length() != 0 && this.createPhoneNumber.getText().length() != 10)
+				{
+					JOptionPane.showOptionDialog(null, "Số điện thoại phải có 10 số !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				String surname = this.createSurname.getText().trim();
+				String name = this.createName.getText().trim();
+				String sex = this.createSex.getSelectedItem().toString();
+				String address = this.createAddress.getText().trim();
+				String phoneNumber = this.createPhoneNumber.getText().trim();
+				String birthYear = "";
+				if(this.createBirthYear.getSelectedIndex() == -1)
+				{
+					birthYear = "";
+				}
+				if(PersonalInfoDao.createPersonalInfo(this.username.getText().toLowerCase().trim(), surname, name, sex, birthYear, address, phoneNumber))
+				{
+					JOptionPane.showOptionDialog(null, "Tạo hồ sơ cá nhân thành công !", "HỆ THỐNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					this.fillAccount.setVisible(false);
+				}
+			}
+			if(this.selectedMenuItem == 1)
+			{
+				if(this.showInfoTextField1.getText().isBlank() || this.showInfoTextField1.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Tên hàng không được để trống !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.showInfoTextField2.getText().isBlank() || this.showInfoTextField2.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Đơn vị tính không được để trống !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.showInfoTextField3.getText().isBlank() || this.showInfoTextField3.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Giá tiền không được để trống !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.showInfoTextField4.getText().isBlank() || this.showInfoTextField4.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Số lượng tồn không được để trống !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				JOptionPane.showOptionDialog(null, "Thêm mặt hàng thành công !", "HỆ THỐNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+				this.showInfoTextField1.setText("");
+				this.showInfoTextField2.setText("");
+				this.showInfoTextField3.setText("");
+				this.showInfoTextField4.setText("");
+			}
+			if(this.selectedMenuItem == 2)
+			{
+				for(int i=0; i<this.addSuppliesCount; i++)
+				{
+					if(this.suppliesChoicesTemp.get(i).getSelectedIndex() == -1)
+					{
+						JOptionPane.showOptionDialog(null, "Có mặt hàng chưa được chọn !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+						return;
+					}
+					if(this.quantityChoicesTemp.get(i).getText().trim() == "")
+					{
+						JOptionPane.showOptionDialog(null, "Có số lượng của mặt hàng chưa được nhập !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+						return;
+					}
+				}
+				this.clearReceiptManage();
+				JOptionPane.showOptionDialog(null, "Lập hóa đơn thành công !\nSố mặt hàng bán được:\nTổng giá bán:", "HỆ THỐNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+			}
+			if(this.selectedMenuItem == 3)
+			{
+				if(this.showInfoTextField1.getText().isBlank() || this.showInfoTextField1.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Không để trống các thông tin họ, tên và giới tính !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.showInfoTextField2.getText().isBlank() || this.showInfoTextField2.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Không để trống các thông tin họ, tên và giới tính !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.showInfoComboBox1.getSelectedIndex() == -1)
+				{
+					JOptionPane.showOptionDialog(null, "Không để trống các thông tin họ, tên và giới tính !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.showInfoTextField4.getText().length() != 0 && this.showInfoTextField4.getText().length() != 10)
+				{
+					JOptionPane.showOptionDialog(null, "Số điện thoại phải có 10 số !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				boolean check = false;
+				for(int i=0; i<this.showInfoTextField1.getText().length()-1; i++)
+				{
+					for(int j=0; j<this.sign.length()-1; j++)
+					{
+						if(this.sign.charAt(j) == this.showInfoTextField1.getText().charAt(i) || this.sign.toUpperCase().charAt(j) == this.showInfoTextField1.getText().charAt(i))
+						{
+							check = true;
+							break;
+						}
+						check = false;
+					}
+					if(check)
+					{
+						continue;
+					}
+					if(!((this.showInfoTextField1.getText().charAt(i) >= 'a' && this.showInfoTextField1.getText().charAt(i) <= 'z') || (this.showInfoTextField1.getText().charAt(i) >= 'A' && this.showInfoTextField1.getText().charAt(i) <= 'Z') || this.showInfoTextField1.getText().charAt(i) == ' '))
+					{
+						JOptionPane.showOptionDialog(null, "Trong họ không được chứa số hoặc ký tự !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+						return;
+					}
+				}
+				for(int i=0; i<this.showInfoTextField2.getText().length()-1; i++)
+				{
+					for(int j=0; j<this.sign.length()-1; j++)
+					{
+						if(this.sign.charAt(j) == this.showInfoTextField2.getText().charAt(i) || this.sign.toUpperCase().charAt(j) == this.showInfoTextField2.getText().charAt(i))
+						{
+							check = true;
+							break;
+						}
+						check = false;
+					}
+					if(check)
+					{
+						continue;
+					}
+					if(!((this.showInfoTextField2.getText().charAt(i) >= 'a' && this.showInfoTextField2.getText().charAt(i) <= 'z') || (this.showInfoTextField2.getText().charAt(i) >= 'A' && this.showInfoTextField2.getText().charAt(i) <= 'Z') || this.showInfoTextField2.getText().charAt(i) == ' '))
+					{
+						JOptionPane.showOptionDialog(null, "Trong tên không được chứa số hoặc ký tự !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+						return;
+					}
+				}
+				for(int i=0; i<this.showInfoTextField4.getText().length()-1; i++)
+				{
+					if(!(this.showInfoTextField4.getText().charAt(i) >= '0' && this.showInfoTextField4.getText().charAt(i) <= '9'))
+					{
+						JOptionPane.showOptionDialog(null, "Trong số điện thoại chỉ được chứa số !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+						return;
+					}
+				}
+				String surname = this.showInfoTextField1.getText().trim();
+				String name = this.showInfoTextField2.getText().trim();
+				String sex = this.showInfoComboBox1.getSelectedItem().toString();
+				String address = this.showInfoTextField3.getText().trim();
+				String phoneNumber = this.showInfoTextField4.getText().trim();
+				String birthYear = "";
+				if(this.showInfoComboBox2.getSelectedIndex() == -1)
+				{
+					birthYear = "";
+				}
+				else
+				{
+					birthYear = this.showInfoComboBox2.getSelectedItem().toString();
+				}
+				if(PersonalInfoDao.updatePersonalInfo(this.username.getText().toLowerCase().trim(), surname, name, sex, birthYear, address, phoneNumber))
+				{
+					JOptionPane.showOptionDialog(null, "Cập nhật thông tin cá nhân thành công !", "HỆ THỐNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					this.showSurname.setText("Họ: " + this.showInfoTextField1.getText().trim());
+					this.showName.setText("Tên: " + this.showInfoTextField2.getText().trim());
+					this.showSex.setText("Giới tính: " + this.showInfoComboBox1.getSelectedItem().toString().trim());
+					this.showInfo.setVisible(false);
+					this.clear.setEnabled(false);
+					this.disableShowInfo();
+				}
+			}
+			if(this.selectedMenuItem == 4)
+			{
+				if(this.changePasswordTemp.get(0).getText().isBlank() || this.changePasswordTemp.get(0).getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Vui lòng nhập mật khẩu cũ để xác nhận !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.changePasswordTemp.get(1).getText().isBlank() || this.changePasswordTemp.get(1).getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Vui lòng nhập mật khẩu mới !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(this.changePasswordTemp.get(2).getText().isBlank() || this.changePasswordTemp.get(2).getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Vui lòng xác nhận lại mật khẩu mới !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(!this.changePasswordTemp.get(0).getText().trim().equals(this.password.getText().trim()))
+				{
+					JOptionPane.showOptionDialog(null, "Nhập mật khẩu cũ không chính xác !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(!this.changePasswordTemp.get(1).getText().equalsIgnoreCase(changePasswordTemp.get(2).getText()))
+				{
+					JOptionPane.showOptionDialog(null, "Xác nhận lại mật khẩu mới không đúng !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(AccountDao.updateAccount(this.username.getText().toLowerCase().trim(), changePasswordTemp.get(1).getText().trim()))
+				{
+					JOptionPane.showOptionDialog(null, "Cập nhật mật khẩu thành công !", "HỆ THỐNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					for(JPasswordField pwd : this.changePasswordTemp)
+					{
+						pwd.setText("");
+					}
+				}	
+			}
+			if(this.selectedMenuItem == 5)
+			{
+				if(this.showInfoTextField1.getText().isBlank() || this.showInfoTextField1.getText().isEmpty())
+				{
+					JOptionPane.showOptionDialog(null, "Vui lòng nhập tên tài khoản cần reset password !", "LỖI NHẬP THÔNG TIN", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					return;
+				}
+				if(AccountDao.resetPassword(this.showInfoTextField1.getText().trim()) == 1)
+				{
+					JOptionPane.showOptionDialog(null, "Reset mật khẩu thành công !", "HỆ THỐNG", JOptionPane.OK_OPTION, JOptionPane.INFORMATION_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+					this.showInfoTextField1.setText("");
+				}
+				else if(AccountDao.resetPassword(this.showInfoTextField1.getText().trim()) == 2)
+				{
+					JOptionPane.showOptionDialog(null, "Tên tài khoản không đúng !", "LỖI ĐĂNG NHẬP", JOptionPane.OK_OPTION, JOptionPane.ERROR_MESSAGE, null, new String[]{"Xác nhận"}, 0);
+				}
+			}
+		}

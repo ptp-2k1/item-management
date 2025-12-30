@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;entity.ManageOfficer&apos; to &apos;ManagerOfficer&apos;&#x0D;&#x0A;- Original project: &apos;Lab4_Phan1_Bai1&apos;&#x0D;&#x0A;- Original element: &apos;entity.ManageOfficer&apos;&#x0D;&#x0A;- Renamed element: &apos;entity.ManagerOfficer&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Rename similarly named elements&#x0D;&#x0A;- Update fully qualified names in &apos;*&apos; files&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;ManageOfficer&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src&lt;entity{ManageOfficer.java[ManageOfficer" matchStrategy="1" name="ManagerOfficer" patterns="*" qualified="true" references="true" similarDeclarations="true" stamp="1664649770642" textual="true" version="1.0"/>
+</session>

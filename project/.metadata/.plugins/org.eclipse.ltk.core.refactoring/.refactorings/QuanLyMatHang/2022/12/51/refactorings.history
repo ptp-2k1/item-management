@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring accessors="true" comment="Delete element from project &apos;QuanLyMatHang&apos;&#x0D;&#x0A;- Original project: &apos;QuanLyMatHang&apos;&#x0D;&#x0A;- Original element: &apos;print.png&apos;" description="Delete element" element1="icon/print.png" elements="0" flags="589830" id="org.eclipse.jdt.ui.delete" resources="1" stamp="1670831233407" subPackages="false" version="1.0"/>&#x0A;<refactoring comment="Rename resource &apos;QuanLyMatHang/icon/exel.png&apos; to &apos;excel.png&apos;" description="Rename resource &apos;exel.png&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="icon/exel.png" name="excel.png" stamp="1670831797587" updateReferences="true"/>
+</session>

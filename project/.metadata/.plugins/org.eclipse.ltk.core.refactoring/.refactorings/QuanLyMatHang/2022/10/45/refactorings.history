@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename package &apos;processData&apos; to &apos;dao&apos;&#x0D;&#x0A;- Original project: &apos;QuanLyMatHang&apos;&#x0D;&#x0A;- Original element: &apos;QuanLyMatHang/src/processData&apos;&#x0D;&#x0A;- Renamed element: &apos;QuanLyMatHang/src/dao&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update fully qualified names in &apos;*&apos; files&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename package &apos;processData&apos;" flags="589830" hierarchical="false" id="org.eclipse.jdt.ui.rename.package" input="/src&lt;processData" name="dao" patterns="*" qualified="true" references="true" stamp="1667149684098" textual="true" version="1.0"/>
+</session>
